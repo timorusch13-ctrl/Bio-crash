@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking News: Zell-Kollision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --md-sys-color-primary: #6750A4;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #EADDFF;
+            --md-sys-color-on-primary-container: #21005D;
+            --md-sys-color-surface: #FEF7FF;
+            --md-sys-color-on-surface: #1D1B20;
+            --md-sys-color-error: #B3261E;
+            --md-sys-color-outline-variant: #CAC4D0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--md-sys-color-surface);
+            color: var(--md-sys-color-on-surface);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Animierter Breaking News Banner */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--md-sys-color-error);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(179, 38, 30, 0.3);
+        }
+
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 20s linear infinite;
+            color: white;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 1.5px;
+        }
+
+        @keyframes ticker {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .video-card {
+            width: 100%;
+            background-color: #000;
+            border-radius: 32px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            border: 1px solid var(--md-sys-color-outline-variant);
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Styling for the embedded video to fill the card */
+        .video-card iframe {
+            width: 100% !important;
+            height: auto !important;
+            aspect-ratio: 16 / 9;
+            border: none;
+        }
+
+        .news-content-card {
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border-radius: 28px;
+            padding: 32px;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid rgba(103, 80, 164, 0.1);
+        }
+
+        .headline-large {
+            font-weight: 900;
+            font-size: 2.75rem;
+            color: var(--md-sys-color-on-surface);
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+
+        .sub-headline {
+            font-weight: 400;
+            font-size: 1.1rem;
+            color: var(--md-sys-color-error);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+            display: block;
+            text-align: center;
+        }
+
+        .report-text {
+            font-size: 1.5rem;
+            line-height: 1.4;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .report-text b {
+            font-weight: 900;
+            color: var(--md-sys-color-primary);
+        }
+
+        .location-tag {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: white;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animierter News-Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            +++ EILMELDUNG: KOLLISION AUF DER A1 RICHTUNG FUTTER +++ AUFRÄUMARBEITEN IM GANGE +++ STAU IM ZYTOPLASMA +++ EILMELDUNG +++
+        </div>
+    </div>
+
+    <main class="main-container">
+        
+        <!-- Video Bereich -->
+        <div class="video-container mb-12">
+            <div class="video-card">
+                <!-- Dein YouTube-Einbettungscode wurde hier integriert -->
+                <iframe 
+                    src="https://www.youtube.com/embed/yE7v9Ya5-R8" 
+                    title="Zell-Kollision auf der A1" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <span class="sub-headline">Exklusive Aufnahmen</span>
+        <h1 class="headline-large">MASSIVER ZELL-CRASH</h1>
+
+        <!-- Nachrichtentext -->
+        <div class="news-content-card">
+            <div class="location-tag">
+                <div class="badge">
+                    <span class="flex h-2 w-2 rounded-full bg-red-600 animate-pulse"></span>
+                    LIVE: A1 RICHTUNG FUTTER
+                </div>
+            </div>
+            
+            <p class="report-text">
+                Eine <b>Kollision zwischen Zellen</b> auf der <b>A1 Richtung Futter</b> sorgt für Chaos. 
+                Die <b>Aufräumarbeiten</b> sind derzeit in vollem Gange.
+            </p>
+        </div>
+
+        <!-- Meta-Info -->
+        <div class="mt-8 flex justify-center items-center gap-4 text-gray-500 text-sm italic">
+            <span>Quelle: Zell-Polizei News</span>
+            <span>•</span>
+            <span>Status: Einsatz läuft</span>
+        </div>
+
+    </main>
+
+    <footer class="mt-16 mb-12 p-8 text-center text-gray-400 text-xs tracking-widest uppercase">
+        Material Design 3 • Bio-News System
+    </footer>
+
+</body>
+</html>
